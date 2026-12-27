@@ -11,7 +11,7 @@ COPY . .
 RUN dotnet test Tests/SkyPlayerName.Tests.csproj --filter "TestCategory!=Integration"
 RUN dotnet publish -c release -o /app
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.24@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra@sha256:d423e62cc92855b5bfcd0ddde7d03d11731d5e689ec82f7e93a1756302a400a8
 WORKDIR /app
 
 COPY --from=build /app .
